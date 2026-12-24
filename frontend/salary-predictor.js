@@ -1,5 +1,5 @@
 
-window.PREDICTION_API = "http://127.0.0.1:8000/predict";
+window.PREDICTION_API = "http://127.0.0.1:8000";
 
 document.addEventListener("DOMContentLoaded", function () {
 

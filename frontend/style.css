@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
 
 * {
     margin: 0;
@@ -547,3 +548,46 @@ nav a.active {
     border-bottom: 3px solid #93c5fd;
 } 
 
+
+/* ===== COLOURFUL THEME ===== */
+:root{--ink:#1e1b4b;--violet:#6d28d9;--pink:#be185d;--teal:#0f766e;--amber:#f59e0b;--sky:#0369a1;--bg:#f5f3ff}
+body{font-family:'Plus Jakarta Sans',Arial,sans-serif;background:var(--bg);color:var(--ink)}
+input,select,button{font-family:inherit}
+header{background:linear-gradient(120deg,#312e81,#6d28d9 50%,#be185d);padding:38px 20px 24px}
+header h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+header p{color:#ede9fe}
+nav{gap:10px}
+nav a,nav a:hover{margin:0;border-radius:30px}
+nav a{background:#ffffff1f;border:0}
+nav a:hover{background:#ffffff40;text-decoration:none}
+nav a.active{background:#fff;color:var(--violet);border:0}
+.card{color:#fff;border-radius:18px;background:var(--violet)}
+.card:nth-child(2){background:var(--pink)}
+.card:nth-child(3){background:var(--teal)}
+.card:nth-child(4){background:var(--amber)}
+.card h3,.card p{color:#fff}
+.card:nth-child(4) h3,.card:nth-child(4) p{color:var(--ink)}
+.chart-card{border-radius:18px;border-top:6px solid var(--violet)}
+.chart-card:nth-child(2){border-color:var(--pink)}
+.chart-card:nth-child(3){border-color:var(--teal)}
+.chart-card:nth-child(4){border-color:var(--amber)}
+button,.view-job-btn,#recommendationForm button{background:var(--violet);border-radius:30px;font-weight:700}
+button:hover,.view-job-btn:hover,#recommendationForm button:hover{background:var(--pink)}
+button:disabled,button:disabled:hover{background:#94a3b8}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.salary-predictor{border-radius:18px;background:linear-gradient(135deg,#fff 55%,#fce7f3)}
+.salary-predictor h2,.job-details-card h2{color:var(--violet)}
+.prediction-result{background:#ccfbf1;border-color:var(--teal)}
+.prediction-result h3,.prediction-result p{color:var(--teal)}
+.filters{background:#fff;padding:16px;border-radius:18px}
+.job-card,.recommendation-card{border-radius:16px;border-left:7px solid var(--violet)}
+.job-card:nth-child(4n+2),.recommendation-card:nth-child(4n+2){border-color:var(--pink)}
+.job-card:nth-child(4n+3),.recommendation-card:nth-child(4n+3){border-color:var(--teal)}
+.job-card:nth-child(4n),.recommendation-card:nth-child(4n){border-color:var(--amber)}
+.job-card h3{color:var(--ink)}
+.skill-tag,.matched-skills span{background:#ede9fe;color:var(--violet);font-weight:600}
+.skill-tag:nth-child(3n+2),.matched-skills span:nth-of-type(3n+2){background:#fce7f3;color:var(--pink)}
+.skill-tag:nth-child(3n),.matched-skills span:nth-of-type(3n){background:#ccfbf1;color:var(--teal)}
+.recommendation-form{border-top:6px solid var(--pink);border-radius:18px}
+#recommendationMessage{margin-bottom:16px;font-weight:600;color:var(--sky)}
+footer{background:var(--ink)}

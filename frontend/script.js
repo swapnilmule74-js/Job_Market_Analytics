@@ -1,6 +1,8 @@
 
 window.API = "http://127.0.0.1:8000";
 
+const PALETTE = ["#6d28d9","#be185d","#0f766e","#f59e0b","#0369a1","#dc2626","#4d7c0f"];
+
 // Chart instances
 window.salaryChartInstance = null;
 window.locationChartInstance = null;
@@ -73,6 +75,7 @@ async function loadSalary() {
                     data: data.map(item =>
                         Number(item.average_salary_lpa)
                     ),
+                    backgroundColor: PALETTE,
                     borderWidth: 1
                 }]
             },
@@ -128,6 +131,7 @@ async function loadLocations() {
                     data: data.map(item =>
                         Number(item.job_count)
                     ),
+                    backgroundColor: PALETTE,
                     borderWidth: 1
                 }]
             },
@@ -180,6 +184,7 @@ async function loadWorkMode() {
                     data: data.map(item =>
                         Number(item.job_count)
                     ),
+                    backgroundColor: PALETTE,
                     borderWidth: 1
                 }]
             },
@@ -224,6 +229,7 @@ async function loadSkills() {
                     data: data.map(item =>
                         Number(item.job_count)
                     ),
+                    backgroundColor: PALETTE,
                     borderWidth: 1
                 }]
             },

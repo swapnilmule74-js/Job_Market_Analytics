@@ -3,18 +3,33 @@
 .env
 .env.*
 !.env.example
+backend/.env
+
+# Database backups
+*.sql
+*.dump
+*.bak
 
 # Python
 __pycache__/
 *.py[cod]
 venv/
 .venv/
+env/
 
 # IDE
 .vscode/
+.idea/
 
 # Jupyter
 .ipynb_checkpoints/
 
 # Logs
 *.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp

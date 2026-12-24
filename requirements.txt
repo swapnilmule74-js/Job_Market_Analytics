@@ -1,0 +1,15 @@
+pandas
+numpy
+matplotlib
+seaborn
+scikit-learn
+jupyter
+ipykernel
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+python-dotenv
+pydantic
+nltk
+

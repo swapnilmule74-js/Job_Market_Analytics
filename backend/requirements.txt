@@ -1,0 +1,17 @@
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+pymysql
+pandas
+numpy
+scikit-learn
+joblib
+python-dotenv
+
+
+
+
+#pip install -r requirements.txt
+
+#start backend :   uvicorn main:app --reload

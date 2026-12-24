@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Details</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Job Details</h1>
+        <p>Explore complete job information</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="jobs.html">Back to Jobs</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="job-details-card">
+
+            <h2 id="jobTitle">Loading...</h2>
+
+            <!-- Company and Job Information -->
+            <div id="jobInformation"></div>
+
+            <!-- Job Description -->
+            <h3>Job Description</h3>
+
+            <p id="jobDescription">
+                Loading description...
+            </p>
+
+            <!-- Required Skills -->
+            <h3>Required Skills</h3>
+
+            <div id="jobSkills">
+                Loading skills...
+            </div>
+
+            <!-- Original Job Posting -->
+            <a
+                id="originalJobLink"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+            >
+                View Original Job Posting
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Job Market Analytics Platform</p>
+    </footer>
+
+    <script src="job-details.js"></script>
+
+</body>
+</html>

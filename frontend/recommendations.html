@@ -1,0 +1,89 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Recommendations</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Job Recommendation System</h1>
+        <p>Find jobs that match your skills and experience</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="jobs.html">Explore Jobs</a>
+            <a href="recommendations.html">Recommendations</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="recommendation-form">
+
+            <h2>Enter Your Profile</h2>
+
+            <form id="recommendationForm">
+
+                <label for="skills">Your Skills</label>
+                <input
+                    type="text"
+                    id="skills"
+                    placeholder="Python, SQL, Machine Learning"
+                    required
+                >
+
+                <label for="experience">Experience (Years)</label>
+                <input
+                    type="number"
+                    id="experience"
+                    min="0"
+                    step="0.5"
+                    value="0"
+                    required
+                >
+
+                <label for="role">Preferred Job Role</label>
+                <input
+                    type="text"
+                    id="role"
+                    placeholder="Data Scientist, Data Engineer, Python Developer"
+                >
+
+                <label for="city">Preferred City</label>
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Pune, Mumbai, Bengaluru"
+                >
+
+                <button type="submit">
+                    Find Recommended Jobs
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="recommendation-results">
+
+            <h2>Recommended Jobs</h2>
+            
+            <div id="recommendationList"></div>
+
+        </section>
+
+    </main>
+
+    <script src="recommendations.js"></script>
+
+</body>
+</html>
+```

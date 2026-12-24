@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore IT Jobs</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Explore IT Jobs</h1>
+        <p>Find opportunities in India's IT market</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="jobs.html">Explore Jobs</a>
+            <a href="recommendations.html">Recommendations</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <h2>Search Jobs</h2>
+
+        <!-- Search Filters -->
+        <section class="filters">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search job title..."
+            >
+
+            <input
+                type="text"
+                id="city"
+                placeholder="Enter city..."
+            >
+
+            <input
+                type="text"
+                id="role"
+                placeholder="Enter job role..."
+            >
+
+            <button onclick="searchJobs()">Search</button>
+
+            <button onclick="resetFilters()">Reset</button>
+
+        </section>
+
+        <!-- Job Results -->
+        <h2>Available Jobs</h2>
+
+        <p id="jobCount">Loading jobs...</p>
+
+        <section id="jobList" class="job-list"></section>
+
+        <!-- Pagination -->
+        <div class="pagination">
+
+            <button
+                id="prevBtn"
+                onclick="changePage(-1)"
+                disabled
+            >
+                Previous
+            </button>
+
+            <span id="pageInfo">Page 1</span>
+
+            <button
+                id="nextBtn"
+                onclick="changePage(1)"
+                disabled
+            >
+                Next
+            </button>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Job Market Analytics Platform</p>
+    </footer>
+
+    <script src="jobs.js"></script>
+
+</body>
+</html>

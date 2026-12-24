@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Market Analytics</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:,">
+</head>
+
+<body>
+
+    <header>
+        <h1>Job Market Analytics</h1>
+        <p>India IT Job Market Dashboard</p>
+
+        <nav>
+            <a href="index.html">Dashboard</a>
+            <a href="jobs.html">Explore Jobs</a>
+            <a href="recommendations.html">Recommendations</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- DASHBOARD SUMMARY -->
+
+        <section class="summary">
+
+            <div class="card">
+                <h3>Total Jobs</h3>
+                <p id="totalJobs">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Companies</h3>
+                <p id="totalCompanies">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Locations</h3>
+                <p id="totalLocations">Loading...</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Salary</h3>
+                <p id="averageSalary">Loading...</p>
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS CHARTS -->
+
+        <section class="charts">
+
+            <div class="chart-card">
+                <h2>Salary by Job Role</h2>
+                <canvas id="salaryChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Top Job Locations</h2>
+                <canvas id="locationChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Work Mode Distribution</h2>
+                <canvas id="workModeChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Top 15 Most Demanded Skills</h2>
+                <canvas id="skillsChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- SALARY PREDICTION -->
+
+        <section class="salary-predictor">
+
+            <h2>AI Salary Prediction</h2>
+
+            <p>
+                Estimate your salary based on job role,
+                experience and company details.
+            </p>
+
+            <form id="salaryForm" class="predict-form">
+
+                <div class="form-group">
+                    <label for="role_category">Job Role</label>
+
+                    <select id="role_category" required>
+                        <option value="">Select Role</option>
+                        <option>Business Analyst</option>
+                        <option>Data Analyst</option>
+                        <option>Data Engineer</option>
+                        <option>Data Scientist</option>
+                        <option>Machine Learning Engineer</option>
+                        <option>Python Developer</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="experience_min_yrs">
+                        Minimum Experience (Years)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="experience_min_yrs"
+                        min="0"
+                        step="0.5"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="experience_max_yrs">
+                        Maximum Experience (Years)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="experience_max_yrs"
+                        min="0"
+                        step="0.5"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="scraped_city">City</label>
+
+                    <select id="scraped_city" required>
+                        <option value="">Select City</option>
+                        <option>Ahmedabad</option>
+                        <option>Bangalore</option>
+                        <option>Chennai</option>
+                        <option>Delhi</option>
+                        <option>Gurgaon</option>
+                        <option>Hyderabad</option>
+                        <option>Kolkata</option>
+                        <option>Mumbai</option>
+                        <option>Noida</option>
+                        <option>Pune</option>
+                        <option>Remote</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="work_mode">Work Mode</label>
+
+                    <select id="work_mode" required>
+                        <option value="">Select Work Mode</option>
+                        <option>Hybrid</option>
+                        <option>On-site</option>
+                        <option>Remote</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="company_size_bucket">
+                        Company Size
+                    </label>
+
+                    <select id="company_size_bucket" required>
+                        <option value="">Select Company Size</option>
+                        <option>Large (1000+)</option>
+                        <option>Mid (100-999)</option>
+                        <option>Small/Startup (&lt;100)</option>
+                    </select>
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="predict-button"
+                >
+                    Predict Salary
+                </button>
+
+            </form>
+
+
+            <div id="predictionResult" class="prediction-result">
+                <h3>Estimated Annual Salary</h3>
+                <p id="predictedSalary"></p>
+            </div>
+
+            <p id="predictionError" class="prediction-error"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>Job Market Analytics Platform</p>
+    </footer>
+
+
+  
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script src="script.js"></script>
+    <script src="salary-predictor.js"></script>
+
+</body>
+</html>

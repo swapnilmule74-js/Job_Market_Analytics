@@ -1,5 +1,5 @@
 
-window.PREDICTION_API = "http://127.0.0.1:8000";
+window.PREDICTION_API = "https://jobmarketanalytics-production.up.railway.app";
 
 document.addEventListener("DOMContentLoaded", function () {
 

@@ -1,17 +1,32 @@
 
-window.API = "http://127.0.0.1:8000";
+// 1. API CONFIGURATION
 
-const PALETTE = ["#6d28d9","#be185d","#0f766e","#f59e0b","#0369a1","#dc2626","#4d7c0f"];
+const API_BASE = "https://jobmarketanalytics-production.up.railway.app";
 
-// Chart instances
+const PALETTE = [
+    "#6d28d9",
+    "#be185d",
+    "#0f766e",
+    "#f59e0b",
+    "#0369a1",
+    "#dc2626",
+    "#4d7c0f"
+];
+
+
+// 2. CHART INSTANCES
+
 window.salaryChartInstance = null;
 window.locationChartInstance = null;
 window.workModeChartInstance = null;
 window.skillsChartInstance = null;
 
 
+// 3. API FETCH FUNCTION
+
 async function fetchAPI(endpoint) {
-    const response = await fetch(`${API}${endpoint}`);
+
+    const response = await fetch(`${API_BASE}${endpoint}`);
 
     if (!response.ok) {
         throw new Error(
@@ -23,10 +38,14 @@ async function fetchAPI(endpoint) {
 }
 
 
-
+// ==========================================
+// 4. OVERVIEW ANALYTICS
+// ==========================================
 
 async function loadOverview() {
+
     try {
+
         const data = await fetchAPI("/analytics/overview");
 
         document.getElementById("totalJobs").textContent =
@@ -44,14 +63,21 @@ async function loadOverview() {
         console.log("Overview loaded successfully:", data);
 
     } catch (error) {
+
         console.error("Overview loading error:", error);
+
     }
 }
 
 
-// 2. SALARY BY JOB ROLE
+// ==========================================
+// 5. SALARY BY JOB ROLE
+// ==========================================
+
 async function loadSalary() {
+
     try {
+
         const data = await fetchAPI("/analytics/salary");
 
         const canvas = document.getElementById("salaryChart");
@@ -60,54 +86,80 @@ async function loadSalary() {
             throw new Error("salaryChart canvas not found in HTML");
         }
 
-        if (salaryChartInstance) {
-            salaryChartInstance.destroy();
+        if (window.salaryChartInstance) {
+            window.salaryChartInstance.destroy();
         }
 
-        salaryChartInstance = new Chart(canvas, {
+        window.salaryChartInstance = new Chart(canvas, {
+
             type: "bar",
 
             data: {
+
                 labels: data.map(item => item.role),
 
                 datasets: [{
+
                     label: "Average Salary (LPA)",
+
                     data: data.map(item =>
                         Number(item.average_salary_lpa)
                     ),
+
                     backgroundColor: PALETTE,
+
                     borderWidth: 1
+
                 }]
+
             },
 
             options: {
+
                 responsive: true,
+
                 maintainAspectRatio: false,
 
                 scales: {
+
                     y: {
+
                         beginAtZero: true,
+
                         title: {
+
                             display: true,
+
                             text: "Salary (LPA)"
+
                         }
+
                     }
+
                 }
+
             }
+
         });
 
         console.log("Salary chart loaded:", data);
 
     } catch (error) {
+
         console.error("Salary chart error:", error);
+
     }
 }
 
 
+// ==========================================
+// 6. LOCATION ANALYTICS
+// ==========================================
 
-// 3. LOCATION ANALYTICS
 async function loadLocations() {
+
     try {
+
         const data = await fetchAPI("/analytics/locations");
 
         const canvas = document.getElementById("locationChart");
@@ -116,51 +168,74 @@ async function loadLocations() {
             throw new Error("locationChart canvas not found in HTML");
         }
 
-        if (locationChartInstance) {
-            locationChartInstance.destroy();
+        if (window.locationChartInstance) {
+            window.locationChartInstance.destroy();
         }
 
-        locationChartInstance = new Chart(canvas, {
+        window.locationChartInstance = new Chart(canvas, {
+
             type: "bar",
 
             data: {
+
                 labels: data.map(item => item.location),
 
                 datasets: [{
+
                     label: "Number of Jobs",
+
                     data: data.map(item =>
                         Number(item.job_count)
                     ),
+
                     backgroundColor: PALETTE,
+
                     borderWidth: 1
+
                 }]
+
             },
 
             options: {
+
                 responsive: true,
+
                 maintainAspectRatio: false,
+
                 indexAxis: "y",
 
                 scales: {
+
                     x: {
+
                         beginAtZero: true
+
                     }
+
                 }
+
             }
+
         });
 
         console.log("Location chart loaded:", data);
 
     } catch (error) {
+
         console.error("Location chart error:", error);
+
     }
 }
 
 
+// ==========================================
+// 7. WORK MODE DISTRIBUTION
+// ==========================================
 
-// 4. WORK MODE DISTRIBUTION
 async function loadWorkMode() {
+
     try {
+
         const data = await fetchAPI("/analytics/work-mode");
 
         const canvas = document.getElementById("workModeChart");
@@ -169,43 +244,62 @@ async function loadWorkMode() {
             throw new Error("workModeChart canvas not found in HTML");
         }
 
-        if (workModeChartInstance) {
-            workModeChartInstance.destroy();
+        if (window.workModeChartInstance) {
+            window.workModeChartInstance.destroy();
         }
 
-        workModeChartInstance = new Chart(canvas, {
+        window.workModeChartInstance = new Chart(canvas, {
+
             type: "doughnut",
 
             data: {
+
                 labels: data.map(item => item.work_mode),
 
                 datasets: [{
+
                     label: "Number of Jobs",
+
                     data: data.map(item =>
                         Number(item.job_count)
                     ),
+
                     backgroundColor: PALETTE,
+
                     borderWidth: 1
+
                 }]
+
             },
 
             options: {
+
                 responsive: true,
+
                 maintainAspectRatio: false
+
             }
+
         });
 
         console.log("Work mode chart loaded:", data);
 
     } catch (error) {
+
         console.error("Work mode chart error:", error);
+
     }
 }
 
 
-// 5. TOP SKILLS ANALYTICS
+// ==========================================
+// 8. TOP SKILLS ANALYTICS
+// ==========================================
+
 async function loadSkills() {
+
     try {
+
         const data = await fetchAPI("/analytics/skills?limit=15");
 
         const canvas = document.getElementById("skillsChart");
@@ -214,73 +308,109 @@ async function loadSkills() {
             throw new Error("skillsChart canvas not found in HTML");
         }
 
-        if (skillsChartInstance) {
-            skillsChartInstance.destroy();
+        if (window.skillsChartInstance) {
+            window.skillsChartInstance.destroy();
         }
 
-        skillsChartInstance = new Chart(canvas, {
+        window.skillsChartInstance = new Chart(canvas, {
+
             type: "bar",
 
             data: {
+
                 labels: data.map(item => item.skill),
 
                 datasets: [{
+
                     label: "Jobs Requiring Skill",
+
                     data: data.map(item =>
                         Number(item.job_count)
                     ),
+
                     backgroundColor: PALETTE,
+
                     borderWidth: 1
+
                 }]
+
             },
 
             options: {
+
                 responsive: true,
+
                 maintainAspectRatio: false,
+
                 indexAxis: "y",
 
                 scales: {
+
                     x: {
+
                         beginAtZero: true
+
                     }
+
                 }
+
             }
+
         });
 
         console.log("Skills chart loaded:", data);
 
     } catch (error) {
+
         console.error("Skills chart error:", error);
+
     }
 }
 
 
-// 6. LOAD COMPLETE DASHBOARD
+// ==========================================
+// 9. LOAD COMPLETE DASHBOARD
+// ==========================================
+
 async function loadDashboard() {
+
     console.log("Loading Job Market Analytics Dashboard...");
 
     if (typeof Chart === "undefined") {
+
         console.error(
-            "Chart.js is not loaded. Check the Chart.js CDN script in index.html."
+            "Chart.js is not loaded. Check Chart.js CDN in index.html."
         );
+
         return;
+
     }
 
     await Promise.allSettled([
+
         loadOverview(),
+
         loadSalary(),
+
         loadLocations(),
+
         loadWorkMode(),
+
         loadSkills()
+
     ]);
 
     console.log("Dashboard loading process completed.");
+
 }
 
 
-// 7. INITIALIZE DASHBOARD
-
+// ==========================================
+// 10. INITIALIZE DASHBOARD
+// ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
+
     loadDashboard();
+
 });

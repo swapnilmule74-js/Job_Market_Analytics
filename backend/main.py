@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from schemas import SalaryPredictionInput
 from sqlalchemy.orm import Session
-from database import SessionLocal
+from database import SessionLocal, Base, engine
 from models import Job
 import joblib
 import pandas as pd
@@ -14,10 +14,13 @@ from models import Job, Skill, JobSkill,Company
 from fastapi import HTTPException
 
 
+# Create database tables if they do not exist
+Base.metadata.create_all(bind=engine)
+
 
 
 app = FastAPI(
-    title = "Job Market Analytics API",
+    title="Job Market Analytics API",
     description="Salary Predication API",
     version="1.0"
 )

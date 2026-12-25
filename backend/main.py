@@ -2,14 +2,23 @@ from fastapi import FastAPI, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from schemas import SalaryPredictionInput
 from sqlalchemy.orm import Session
+
 from database import SessionLocal, Base, engine
-from models import Job
+
+from models import (
+    User,
+    Company,
+    Job,
+    Skill,
+    JobSkill,
+    Prediction
+)
 import joblib
 import pandas as pd
 
 
 from sqlalchemy import func, distinct
-from models import Job, Skill, JobSkill,Company
+
 
 from fastapi import HTTPException
 

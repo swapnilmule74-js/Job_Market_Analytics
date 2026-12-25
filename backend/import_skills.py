@@ -1,85 +1,61 @@
 
 import pandas as pd
-
 from pathlib import Path
+
 from database import SessionLocal
 from models import Job, Skill, JobSkill
 
 
-
-# Load dataset
+# Locate dataset
 BASE_DIR = Path(__file__).resolve().parent.parent
+CSV_PATH = BASE_DIR / "dataset" / "processed" / "ml_jobs.csv"
 
-csv_path = BASE_DIR / "dataset" / "processed" / "ml_jobs.csv"
+df = pd.read_csv(CSV_PATH, dtype={"job_id": "string"})
 
-df = pd.read_csv(csv_path, dtype={"job_id": "string"})
+print("Total CSV records:", len(df))
+
+
+def normalize_skill(name):
+    return " ".join(str(name).strip().split()).casefold()
+
 
 db = SessionLocal()
 
-csv_ids = set(
-    df["job_id"].dropna().astype(str).str.strip()
-)
+# Avoid unnecessary refresh queries after commits
+db.expire_on_commit = False
 
-db_ids = {
-    str(job_id).strip()
-    for (job_id,) in db.query(Job.job_id).all()
-}
 
-print("\nCSV unique IDs:", len(csv_ids))
-print("Database unique IDs:", len(db_ids))
-print("Matching IDs:", len(csv_ids.intersection(db_ids)))
-
-print("\nSample CSV IDs:", list(csv_ids)[:5])
-print("Sample DB IDs:", list(db_ids)[:5])
-
-csv_ids = set(
-    df["job_id"].dropna().astype(str).str.strip()
-)
-
-db_ids = {
-    str(job_id).strip()
-    for (job_id,) in db.query(Job.job_id).all()
-}
-
-print("\nCSV unique IDs:", len(csv_ids))
-print("Database unique IDs:", len(db_ids))
-print("Matching IDs:", len(csv_ids.intersection(db_ids)))
-
-print("\nSample CSV IDs:", list(csv_ids)[:5])
-print("Sample DB IDs:", list(db_ids)[:5])
-
-print("Importer CSV rows:", len(df))
-
-print("\nMissing skills:")
-print(df["skills_required"].isna().sum())
-
-print("\nUnavailable skills:")
-print(
-    df["skills_required"].astype(str)
-    .str.strip()
-    .str.lower()
-    .eq("not available").sum()
-)
-
-print("\nFirst 10 skills:")
-print(df["skills_required"].head(10).to_list())
 try:
-    # Cache existing skills
+    # 1. Load all jobs once
+    job_map = {
+        str(job.job_id).strip(): job.id
+        for job in db.query(Job).all()
+    }
+
+    print("Jobs loaded:", len(job_map))
+
+    # 2. Load existing skills once
     skill_cache = {
-        skill.skill_name.lower(): skill
+        normalize_skill(skill.skill_name): skill
         for skill in db.query(Skill).all()
     }
 
-    # Cache existing job-skill relationships
+    print("Existing skills:", len(skill_cache))
+
+    # 3. Load existing relationships once
     existing_links = {
         (link.job_id, link.skill_id)
         for link in db.query(JobSkill).all()
     }
 
+    print("Existing relationships:", len(existing_links))
+
     new_skills = 0
     new_links = 0
     skipped_jobs = 0
+    processed_jobs = 0
 
+    # 4. Process CSV
     for _, row in df.iterrows():
 
         job_id = row.get("job_id")
@@ -89,60 +65,59 @@ try:
             skipped_jobs += 1
             continue
 
-        if str(skills_text).strip().lower() in [
+        job_id = str(job_id).strip()
+        skills_text = str(skills_text).strip()
+
+        if skills_text.lower() in [
             "", "not available", "nan", "none"
         ]:
             skipped_jobs += 1
             continue
 
-        # Find corresponding job in MySQL
-        job = db.query(Job).filter(
-            Job.job_id == str(job_id).strip()
-        ).first()
+        # Find job from memory instead of querying MySQL
+        job_db_id = job_map.get(job_id)
 
-        if job is None:
+        if job_db_id is None:
             skipped_jobs += 1
             continue
 
-        # Split comma-separated skills
-        skill_names = [
-            item.strip()
-            for item in str(skills_text).split(",")
-            if item.strip()
-        ]
-
-        # Remove unavailable values and duplicates
+        # Extract unique skills
         cleaned_skills = {}
 
-        for name in skill_names:
-            if name.lower() in [
+        for name in skills_text.split(","):
+
+            name = " ".join(name.strip().split())
+
+            if not name or name.casefold() in [
                 "not available", "nan", "none"
             ]:
                 continue
 
-            cleaned_skills[name.lower()] = name
+            key = normalize_skill(name)
+            cleaned_skills[key] = name
 
+        # Create skills and relationships
         for key, name in cleaned_skills.items():
 
-            # Reuse existing skill or create a new one
             skill = skill_cache.get(key)
 
             if skill is None:
+
                 skill = Skill(skill_name=name)
+
                 db.add(skill)
                 db.flush()
 
                 skill_cache[key] = skill
                 new_skills += 1
 
-            # Create job-skill relationship
-            relationship = (job.id, skill.id)
+            relationship = (job_db_id, skill.id)
 
             if relationship not in existing_links:
 
                 db.add(
                     JobSkill(
-                        job_id=job.id,
+                        job_id=job_db_id,
                         skill_id=skill.id
                     )
                 )
@@ -150,16 +125,41 @@ try:
                 existing_links.add(relationship)
                 new_links += 1
 
+        processed_jobs += 1
+
+        # Commit every 250 processed jobs
+        if processed_jobs % 250 == 0:
+
+            db.commit()
+
+            print(
+                f"Processed jobs: {processed_jobs}/{len(df)} "
+                f"| New skills: {new_skills} "
+                f"| New relationships: {new_links}"
+            )
+
+    # Final commit
     db.commit()
 
-    print("SKILL IMPORT COMPLETED")
+    # 5. Final database counts
+    total_skills = db.query(Skill).count()
+    total_links = db.query(JobSkill).count()
+
+    print("\n========== SKILL IMPORT COMPLETED ==========")
+    print("Processed jobs:", processed_jobs)
     print("New Skills:", new_skills)
     print("New Job-Skill Relationships:", new_links)
     print("Skipped Jobs:", skipped_jobs)
+    print("Total Skills in Database:", total_skills)
+    print("Total Job-Skill Relationships:", total_links)
+    print("============================================")
 
 except Exception as error:
-    db.rollback()
-    print("Import failed:", error)
 
+    db.rollback()
+
+    print("\nSKILL IMPORT FAILED:", error)
+
+    raise
 finally:
     db.close()
